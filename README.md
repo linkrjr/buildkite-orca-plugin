@@ -2,6 +2,8 @@
 
 A right-sidebar panel that shows the Buildkite builds of the active Orca workspace.
 
+Website: https://linkrjr.github.io/buildkite-orca-plugin/
+
 ## What it does
 
 - **Sign in.** The panel asks for a Buildkite API token (masked field). The token needs read access to user, organizations, pipelines and builds; add write builds to enable Rebuild, Cancel and Unblock. The worker checks it against Buildkite (`GET /v2/access-token` for scopes, `GET /v2/user` for the name) before storing it in Orca's secret storage (`secrets:own`). Only the worker reads the token, and it sends it only to `https://api.buildkite.com` in the `Authorization: Bearer` header. Panel answers and events never carry it. Replace token validates the new token before overwriting the old one; Sign out deletes it. If Buildkite rejects the stored token later, the worker deletes it and the panel returns to sign-in with "Your Buildkite token is no longer valid".
