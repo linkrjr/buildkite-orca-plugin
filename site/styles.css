@@ -165,6 +165,22 @@ h2 { font: 800 25px/1.2 var(--mono); letter-spacing: -.03em; margin: 0; }
 .term-b .pr { color: var(--code-prompt); user-select: none; -webkit-user-select: none; margin-right: 10px; }
 .term-b code { user-select: all; -webkit-user-select: all; }
 
+/* copy button: hidden until the script reveals it */
+.term-b code.sel { background: #3FD493; color: #06130D; padding: 2px 0; border-radius: 2px; }
+.cp {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px;
+  border-radius: 7px; background: transparent; color: var(--code-ink); border: 1.5px solid #5B6B78;
+  font: 600 13px/1 var(--mono); cursor: pointer; white-space: nowrap;
+}
+.cp[hidden] { display: none; }
+.cp:hover { background: #1B2630; border-color: #9FB0BD; }
+.cp:focus-visible { outline-color: #8CC1FF; }
+.cp[data-state="ok"] { background: #3FD493; border-color: #3FD493; color: #06130D; }
+.cp[data-state="bad"] { background: #F4BD52; border-color: #F4BD52; color: #1C1300; }
+@media (prefers-reduced-motion: no-preference) {
+  .cp { transition: background-color .12s, color .12s, border-color .12s; }
+}
+
 /* token setup */
 .how { list-style: none; counter-reset: s; margin: 0 0 18px; padding: 0; display: grid; gap: 18px; }
 .how > li { counter-increment: s; position: relative; padding-left: 44px; }
@@ -225,4 +241,5 @@ h2 { font: 800 25px/1.2 var(--mono); letter-spacing: -.03em; margin: 0; }
   .lab .n { margin-top: 3px; }
   h2 { font-size: 21px; }
   .ledger li { padding: 14px 0; }
+  .cp { min-height: 44px; padding: 0 14px; }
 }

@@ -19,7 +19,9 @@
     <symbol id="i-wait" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
     <symbol id="i-fail" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-block" viewBox="0 0 12 12"><rect x="3" y="2.6" width="2.2" height="6.8" rx=".6" fill="currentColor"/><rect x="6.8" y="2.6" width="2.2" height="6.8" rx=".6" fill="currentColor"/></symbol>
-    <symbol id="i-blocks" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="4" height="4" rx="1" fill="currentColor"/><rect x="6.5" y="1.5" width="4" height="4" rx="1" fill="currentColor" opacity=".55"/><rect x="1.5" y="6.5" width="4" height="4" rx="1" fill="currentColor" opacity=".55"/><rect x="6.5" y="6.5" width="4" height="4" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 12 12"><rect x="2.6" y="2.4" width="6.8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 2.4V1.8h2.8v.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 12 12"><path d="M6 1.8 11 10.2H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 5v2.4M6 8.7v.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-blocks"viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="4" height="4" rx="1" fill="currentColor"/><rect x="6.5" y="1.5" width="4" height="4" rx="1" fill="currentColor" opacity=".55"/><rect x="1.5" y="6.5" width="4" height="4" rx="1" fill="currentColor" opacity=".55"/><rect x="6.5" y="6.5" width="4" height="4" rx="1" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
@@ -93,11 +95,12 @@
       <div class="lab"><span class="n" aria-hidden="true">02</span><h2 id="h-install">Install</h2></div>
       <div class="body">
         <div class="term">
-          <div class="term-h"><span class="sh">Shell</span></div>
+          <div class="term-h"><span class="sh">Shell</span><button type="button" class="cp" id="copy-btn" hidden><svg class="ic" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-clip"/></svg><span>Copy</span></button></div>
           <div class="term-b"><span class="pr" aria-hidden="true">$</span><code id="install-cmd">orca plugin install linkrjr/buildkite-orca-plugin</code></div>
         </div>
         <p>Orca asks you to approve the plugin's access before it installs: its own storage, its own secrets, and reading the active workspace.</p>
         <p>Afterwards, open the Buildkite panel from Orca's right sidebar.</p>
+        <span class="sr" id="copy-status" role="status" aria-live="polite"></span>
       </div>
     </section>
 
@@ -151,5 +154,53 @@
     </nav>
   </div>
 </footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-btn");
+  var cmd = document.getElementById("install-cmd");
+  var status = document.getElementById("copy-status");
+  if (!btn || !cmd || !status) return;
+  var label = btn.querySelector("span");
+  var icon = btn.querySelector("use");
+  var timer;
+
+  function show(state, text, icn, note) {
+    btn.setAttribute("data-state", state);
+    label.textContent = text;
+    icon.setAttribute("href", icn);
+    status.textContent = note;
+  }
+  function idle() {
+    clearTimeout(timer);
+    cmd.classList.remove("sel");
+    show("idle", "Copy", "#i-clip", "");
+  }
+  function copied() {
+    cmd.classList.remove("sel");
+    show("ok", "Copied", "#i-check", "Copied to clipboard");
+    timer = setTimeout(idle, 2000);
+  }
+  function failed() {
+    show("bad", "Press Ctrl/Cmd+C", "#i-warn", "Copy failed. Press Ctrl or Command plus C to copy the selected command.");
+    cmd.classList.add("sel");
+    window.getSelection().selectAllChildren(cmd);
+  }
+
+  btn.hidden = false;
+  btn.addEventListener("click", function () {
+    clearTimeout(timer);
+    var done;
+    try {
+      done = navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(cmd.textContent)
+        : Promise.reject(new Error("clipboard unavailable"));
+    } catch (e) {
+      done = Promise.reject(e);
+    }
+    done.then(copied, failed);
+  });
+})();
+</script>
 </body>
 </html>
