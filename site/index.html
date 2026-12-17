@@ -25,6 +25,7 @@
   </defs>
 </svg>
 
+<!-- The version placeholder below is replaced by .github/workflows/pages.yml at deploy time; never type a version here. -->
 <header class="hero">
   <div class="wrap">
     <div>
@@ -187,6 +188,7 @@
     window.getSelection().selectAllChildren(cmd);
   }
 
+  // The button stays hidden in the markup, so it never shows without this script to back it.
   btn.hidden = false;
   btn.addEventListener("click", function () {
     clearTimeout(timer);

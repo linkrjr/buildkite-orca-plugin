@@ -31,6 +31,7 @@ jobs:
             echo "::error::orca-plugin.json has no version; refusing to publish"
             exit 1
           fi
+          # The value is substituted into sed and HTML unescaped, so only plain version strings pass.
           if ! printf '%s' "$version" | grep -Eq '^[0-9A-Za-z][0-9A-Za-z.+-]*$'; then
             echo "::error::orca-plugin.json version is not a plain version string; refusing to publish"
             exit 1
