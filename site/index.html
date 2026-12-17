@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buildkite for Orca</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Buildkite builds for the active workspace, in a sidebar panel.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 12 12"><path d="M2.4 6.4 5 8.9 9.7 3.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 12 12"><path d="M6 2v7.4M2.8 6.4 6 9.6l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 12 12"><path d="M4.5 2.5H2.8a.8.8 0 0 0-.8.8v5.9c0 .45.35.8.8.8h5.9c.45 0 .8-.35.8-.8V7.5M7 2h3v3M10 2 5.6 6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-run" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="15 10"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-fail" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-block" viewBox="0 0 12 12"><rect x="3" y="2.6" width="2.2" height="6.8" rx=".6" fill="currentColor"/><rect x="6.8" y="2.6" width="2.2" height="6.8" rx=".6" fill="currentColor"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 12 12"><rect x="2.6" y="2.4" width="6.8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 2.4V1.8h2.8v.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 12 12"><path d="M6 1.8 11 10.2H1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 5v2.4M6 8.7v.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-blocks"viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="4" height="4" rx="1" fill="currentColor"/><rect x="6.5" y="1.5" width="4" height="4" rx="1" fill="currentColor" opacity=".55"/><rect x="1.5" y="6.5" width="4" height="4" rx="1" fill="currentColor" opacity=".55"/><rect x="6.5" y="6.5" width="4" height="4" rx="1" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- The version placeholder below is replaced by .github/workflows/pages.yml at deploy time; never type a version here. -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><i></i>Plugin for Orca</p>
+      <h1>Buildkite for Orca</h1>
+      <p class="lede">Buildkite builds for the active workspace, in a sidebar panel.</p>
+      <p class="ver"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Version </span>v__VERSION__</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#install">Install <svg class="ic" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a>
+        <a class="btn btn-s" href="https://github.com/linkrjr/buildkite-orca-plugin" rel="noopener">View on GitHub <svg class="ic" width="13" height="13" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+    <figure class="mockwrap">
+      <div class="mock" role="img" aria-label="Illustration of the Buildkite panel in Orca's right sidebar. It shows a pipeline named acme/web-app with four made-up builds: number 482 running, number 481 passed, number 480 failed and number 479 blocked. Nothing in it is a live control or real data.">
+        <div class="mk-head"><svg class="ic" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-blocks"/></svg><b>Buildkite</b><span class="pipe">acme/web-app</span></div>
+        <div class="mk-filter"><span class="sw"></span>This branch only</div>
+        <div class="row run">
+          <div class="r1"><span class="badge"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-run"/></svg>Running</span><span class="num">#482</span><span class="pl">acme-web</span><span class="dur">2m 14s</span></div>
+          <div class="msg">Cache npm deps between CI steps</div>
+          <div class="meta"><code>main</code><span>Dana Reyes</span><span>started 2 min ago</span></div>
+          <div class="jobs">
+            <div class="job p"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Lint<span class="t">31s</span></div>
+            <div class="job r"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-run"/></svg>Unit tests<span class="t">1m 40s</span></div>
+            <div class="job w"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-wait"/></svg>Deploy preview<span class="t">waiting</span></div>
+          </div>
+        </div>
+        <div class="row pass">
+          <div class="r1"><span class="badge"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Passed</span><span class="num">#481</span><span class="pl">acme-web</span><span class="dur">3m 52s</span></div>
+          <div class="msg">Bump axios to 1.7.2</div>
+          <div class="meta"><code>main</code><span>Sam Okafor</span><span>started 18 min ago</span></div>
+        </div>
+        <div class="row fail">
+          <div class="r1"><span class="badge"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-fail"/></svg>Failed</span><span class="num">#480</span><span class="pl">acme-web</span><span class="dur">1m 07s</span></div>
+          <div class="msg">Retry token refresh on 401</div>
+          <div class="meta"><code>fix/login-timeout</code><span>Priya Nair</span><span>started 1 h ago</span></div>
+        </div>
+        <div class="row blk">
+          <div class="r1"><span class="badge"><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-block"/></svg>Blocked</span><span class="num">#479</span><span class="pl">acme-web</span><span class="dur">5m 20s</span></div>
+          <div class="msg">Release 2.4.0</div>
+          <div class="meta"><code>release/2.4</code><span>Dana Reyes</span><span>started 3 h ago</span></div>
+          <div class="blkhint">Waiting on a block step. Unblock it in Buildkite.</div>
+        </div>
+      </div>
+      <figcaption class="mockcap">Illustration with made-up builds. Not a live view.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <div class="wrap steps">
+
+    <section class="step" id="features" aria-labelledby="h-features">
+      <div class="dot" aria-hidden="true"><svg class="ic" width="12" height="12" focusable="false"><use href="#i-check"/></svg></div>
+      <div class="lab"><span class="n" aria-hidden="true">01</span><h2 id="h-features">Features</h2></div>
+      <div class="body">
+        <ul class="ledger">
+          <li><h3>Sign in with a Buildkite API token</h3><p>Paste a token once. The plugin checks it before saving it.</p></li>
+          <li><h3>Finds your pipeline</h3><p>Matches the pipeline from the workspace's git remote. If nothing matches, pick one from a list.</p></li>
+          <li><h3>Recent builds, with jobs</h3><p>Up to 20 builds with their jobs. Filter by branch or by pipeline.</p></li>
+          <li><h3>Stays current</h3><p>Refreshes every 15 seconds, and copes with Buildkite rate limits and going offline.</p></li>
+          <li><h3>Rebuild and Cancel</h3><p>Rebuild or cancel a build from the panel. Blocked builds link to Buildkite, where you unblock them.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="install" aria-labelledby="h-install">
+      <div class="dot run" aria-hidden="true"><svg class="ic" width="12" height="12" focusable="false"><use href="#i-run"/></svg></div>
+      <div class="lab"><span class="n" aria-hidden="true">02</span><h2 id="h-install">Install</h2></div>
+      <div class="body">
+        <div class="term">
+          <div class="term-h"><span class="sh">Shell</span><button type="button" class="cp" id="copy-btn" hidden><svg class="ic" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-clip"/></svg><span>Copy</span></button></div>
+          <div class="term-b"><span class="pr" aria-hidden="true">$</span><code id="install-cmd">orca plugin install linkrjr/buildkite-orca-plugin</code></div>
+        </div>
+        <p>Orca asks you to approve the plugin's access before it installs: its own storage, its own secrets, and reading the active workspace.</p>
+        <p>Afterwards, open the Buildkite panel from Orca's right sidebar.</p>
+        <span class="sr" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="step" id="token" aria-labelledby="h-token">
+      <div class="dot" aria-hidden="true"><svg class="ic" width="12" height="12" focusable="false"><use href="#i-check"/></svg></div>
+      <div class="lab"><span class="n" aria-hidden="true">03</span><h2 id="h-token">Token setup</h2></div>
+      <div class="body">
+        <ol class="how">
+          <li><b>Create an API access token in Buildkite</b><p>Open <a href="https://buildkite.com/user/api-access-tokens" rel="noopener">Buildkite's API access tokens page</a> and create a new token.</p></li>
+          <li><b>Pick the scopes</b><p>The token needs these read scopes:</p>
+            <ul class="chips"><li>read_user</li><li>read_organizations</li><li>read_pipelines</li><li>read_builds</li><li class="opt">write_builds<small>optional</small></li></ul>
+            <p>Adding <code>write_builds</code> enables Rebuild and Cancel. Without it those buttons are hidden.</p></li>
+          <li><b>Paste it into the panel</b><p>Paste the token into the panel's sign-in field.</p></li>
+        </ol>
+        <p class="callout"><b>Checked before it is saved.</b> The plugin validates a token before storing it, and Replace token validates the new one before overwriting the old.</p>
+      </div>
+    </section>
+
+    <section class="step" id="security" aria-labelledby="h-security">
+      <div class="dot" aria-hidden="true"><svg class="ic" width="12" height="12" focusable="false"><use href="#i-check"/></svg></div>
+      <div class="lab"><span class="n" aria-hidden="true">04</span><h2 id="h-security">Security and privacy</h2></div>
+      <div class="body">
+        <ul class="checks">
+          <li><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Your token is kept in Orca's secret storage.</span></li>
+          <li><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>It is sent only to <code>https://api.buildkite.com</code>.</span></li>
+          <li><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>It never appears in the panel.</span></li>
+          <li><svg class="ic" width="12" height="12" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>It is deleted when you Sign out, or when Buildkite rejects it.</span></li>
+        </ul>
+        <p class="quiet">This page collects nothing: no analytics, no trackers, no third-party requests.</p>
+      </div>
+    </section>
+
+    <section class="step" id="credits" aria-labelledby="h-credits">
+      <div class="dot" aria-hidden="true"><svg class="ic" width="12" height="12" focusable="false"><use href="#i-check"/></svg></div>
+      <div class="lab"><span class="n" aria-hidden="true">05</span><h2 id="h-credits">Credits and license</h2></div>
+      <div class="body">
+        <p>The job emoji images come from <a href="https://github.com/buildkite/emojis" rel="noopener">buildkite/emojis</a>. Each logo belongs to its creator.</p>
+        <p>The plugin is released under the MIT license. <a href="https://github.com/linkrjr/buildkite-orca-plugin/blob/main/LICENSE" rel="noopener">Read the LICENSE file</a>.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Buildkite for Orca &middot; MIT license</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/linkrjr/buildkite-orca-plugin" rel="noopener">GitHub repository</a>
+      <a href="https://github.com/linkrjr/buildkite-orca-plugin#readme" rel="noopener">README, for development details</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-btn");
+  var cmd = document.getElementById("install-cmd");
+  var status = document.getElementById("copy-status");
+  if (!btn || !cmd || !status) return;
+  var label = btn.querySelector("span");
+  var icon = btn.querySelector("use");
+  var timer;
+
+  function show(state, text, icn, note) {
+    btn.setAttribute("data-state", state);
+    label.textContent = text;
+    icon.setAttribute("href", icn);
+    status.textContent = note;
+  }
+  function idle() {
+    clearTimeout(timer);
+    cmd.classList.remove("sel");
+    show("idle", "Copy", "#i-clip", "");
+  }
+  function copied() {
+    cmd.classList.remove("sel");
+    show("ok", "Copied", "#i-check", "Copied to clipboard");
+    timer = setTimeout(idle, 2000);
+  }
+  function failed() {
+    show("bad", "Press Ctrl/Cmd+C", "#i-warn", "Copy failed. Press Ctrl or Command plus C to copy the selected command.");
+    cmd.classList.add("sel");
+    window.getSelection().selectAllChildren(cmd);
+  }
+
+  // The button stays hidden in the markup, so it never shows without this script to back it.
+  btn.hidden = false;
+  btn.addEventListener("click", function () {
+    clearTimeout(timer);
+    var done;
+    try {
+      done = navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(cmd.textContent)
+        : Promise.reject(new Error("clipboard unavailable"));
+    } catch (e) {
+      done = Promise.reject(e);
+    }
+    done.then(copied, failed);
+  });
+})();
+</script>
+</body>
+</html>
