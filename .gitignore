@@ -2,3 +2,4 @@
 node_modules/
 .orca/
 graphify-out/
+tmp/team/
