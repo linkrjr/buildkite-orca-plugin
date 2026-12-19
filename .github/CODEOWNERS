@@ -1,0 +1,5 @@
+# Default owner for everything in the repo
+* @linkrjr
+
+# Protect repository configuration
+/.github/ @linkrjr
